@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Michi: Academia Médica (Edición Progresiva)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tipografías suaves y legibles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            body: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FFFDF7',
+            sage: {
+              50: '#F2F9F6',
+              100: '#E1F2EB',
+              200: '#C2E4D6',
+              300: '#9AD4BD',
+              400: '#74BFA2',
+              600: '#428F73',
+              700: '#2E6B55',
+            },
+            skysoft: {
+              50: '#F0F9FF',
+              100: '#E0F2FE',
+              200: '#BAE6FD',
+              400: '#5BB6E5',
+              600: '#2E86B5',
+            },
+            lavender: {
+              50: '#F8F5FF',
+              100: '#EFEAFF',
+              200: '#DDD3FF',
+              400: '#A78BFA',
+              600: '#7C5CE0',
+            },
+            peach: {
+              50: '#FFF5EE',
+              100: '#FFE8DC',
+              200: '#FFD0B8',
+              400: '#FF9E7A',
+            },
+            ink: '#334155',
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(51, 65, 85, 0.10)',
+            node: '0 8px 0 rgba(51, 65, 85, 0.12)',
+            glow: '0 0 24px rgba(116, 191, 162, 0.45)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(160deg, #F2F9F6 0%, #F0F9FF 40%, #F8F5FF 75%, #FFF5EE 100%);
+      color: #334155;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes tailWag {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(12deg); }
+    }
+
+    @keyframes celebrateJump {
+      0%, 100% { transform: translateY(0) scale(1); }
+      30% { transform: translateY(-16px) scale(1.06) rotate(-3deg); }
+      60% { transform: translateY(-10px) scale(1.04) rotate(3deg); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes shakeGentle {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.18); opacity: 0; }
+      100% { transform: scale(1.18); opacity: 0; }
+    }
+
+    .animate-float { animation: floatSoft 3.8s ease-in-out infinite; }
+    .animate-tail { transform-origin: 46px 156px; animation: tailWag 2.6s ease-in-out infinite; }
+    .animate-celebrate { animation: celebrateJump 0.8s ease-in-out 2; }
+    .animate-fade-in { animation: fadeInUp 0.35s ease-out forwards; }
+    .animate-shake { animation: shakeGentle 0.35s ease-in-out; }
+    .animate-pulse-ring { animation: pulseRing 2s ease-out infinite; }
+
+    .btn-pill {
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+      box-shadow: 0 4px 0 rgba(51, 65, 85, 0.10);
+    }
+    .btn-pill:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 rgba(51, 65, 85, 0.12);
+    }
+    .btn-pill:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 rgba(51, 65, 85, 0.10);
+    }
+
+    .bg-dots {
+      background-image: radial-gradient(rgba(116, 191, 162, 0.20) 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+    }
+
+    /* Desplazamiento sinuoso del camino estilo Candy Crush */
+    .node-offset-center { transform: translateX(0); }
+    .node-offset-left { transform: translateX(-18%); }
+    .node-offset-right { transform: translateX(18%); }
+    @media (max-width: 640px) {
+      .node-offset-left { transform: translateX(-6%); }
+      .node-offset-right { transform: translateX(6%); }
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #F2F9F6; }
+    ::-webkit-scrollbar-thumb { background: #C2E4D6; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #74BFA2; }
+  </style>
+</head>
+<body class="bg-dots flex flex-col">
+
+  <!-- Barra Superior Fija -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-sage-200/70 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Marca y Rango Actual -->
+      <button onclick="showMapView()" class="flex items-center gap-3 text-left group focus:outline-none">
+        <div class="w-11 h-11 rounded-2xl bg-sage-100 border-2 border-sage-200 flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+          <svg viewBox="0 0 64 64" class="w-8 h-8">
+            <path d="M16 24 L14 8 L28 18 Z" fill="#F8D7B6" stroke="#8C6D53" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M48 24 L50 8 L36 18 Z" fill="#F8D7B6" stroke="#8C6D53" stroke-width="2.5" stroke-linejoin="round"/>
+            <ellipse cx="32" cy="36" rx="22" ry="18" fill="#FFF3E4" stroke="#8C6D53" stroke-width="2.5"/>
+            <rect x="21" y="10" width="22" height="10" rx="3" fill="#FFFFFF" stroke="#74BFA2" stroke-width="2"/>
+            <path d="M32 12 v6 M29 15 h6" stroke="#428F73" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="24" cy="35" r="3" fill="#334155"/>
+            <circle cx="40" cy="35" r="3" fill="#334155"/>
+            <path d="M29 41 L32 44 L35 41" fill="none" stroke="#8C6D53" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <ellipse cx="18" cy="40" rx="4" ry="2.2" fill="#FFB8B8" opacity="0.7"/>
+            <ellipse cx="46" cy="40" rx="4" ry="2.2" fill="#FFB8B8" opacity="0.7"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-ink leading-tight">Dr. Michi: Academia Médica</h1>
+          <p class="text-xs font-bold text-sage-600 -mt-0.5" id="header-rank-label">Rango: Michi novato</p>
+        </div>
+      </button>
+
+      <!-- Indicadores + Autenticación Google -->
+      <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap">
+        <div class="flex items-center gap-1.5 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-amber-700" title="Estrellas obtenidas">
+          <span>★</span>
+          <span id="stat-stars">0</span>
+        </div>
+        <div class="flex items-center gap-1.5 bg-rose-50 border border-rose-200 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-rose-600" title="Racha actual de aciertos">
+          <span>🔥</span>
+          <span id="stat-streak">0</span>
+        </div>
+        <div class="hidden sm:flex items-center gap-1.5 bg-lavender-50 border border-lavender-200 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-lavender-600" title="Progreso global">
+          <span>🎓</span>
+          <span id="stat-total-progress">0/140</span>
+        </div>
+        <button id="btn-audio" onclick="toggleAudio()" class="btn-pill flex items-center gap-1.5 bg-skysoft-100 hover:bg-skysoft-200 border border-skysoft-200 text-skysoft-600 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold">
+          <span id="audio-icon">🔇</span>
+          <span class="hidden md:inline" id="audio-label">Sonido</span>
+        </button>
+
+        <!-- Área de Sesión con Google -->
+        <div id="auth-header-guest" class="flex items-center">
+          <button onclick="signInWithGoogle()" class="btn-pill flex items-center gap-2 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold shadow-sm">
+            <svg class="w-4 h-4" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+            </svg>
+            <span class="hidden sm:inline">Iniciar sesión con Google</span>
+            <span class="sm:hidden">Google</span>
+          </button>
+        </div>
+
+        <div id="auth-header-user" class="hidden flex items-center gap-2 bg-white/95 border border-sage-200 px-2.5 py-1 rounded-xl shadow-sm">
+          <img id="user-avatar" src="https://placehold.co/32x32/E1F2EB/428F73?text=M" alt="Foto de perfil" onerror="this.src='https://placehold.co/32x32/E1F2EB/428F73?text=M'" class="w-7 h-7 rounded-full border border-sage-200 object-cover" />
+          <div class="hidden lg:block leading-tight pr-1">
+            <div id="user-name" class="text-xs font-extrabold text-ink max-w-[120px] truncate">Estudiante</div>
+            <div id="user-email" class="text-[10px] text-slate-500 max-w-[120px] truncate">correo@gmail.com</div>
+          </div>
+          <button onclick="signOutGoogle()" class="text-[11px] font-extrabold text-rose-500 hover:text-rose-700 px-1.5 py-0.5 rounded-lg hover:bg-rose-50 transition" title="Cerrar sesión">
+            Salir
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Barra de Estado de Sincronización -->
+  <div id="sync-banner" class="max-w-5xl w-full mx-auto px-4 sm:px-6 pt-3">
+    <div id="sync-status-pill" class="flex flex-wrap items-center justify-between gap-2 bg-white/80 backdrop-blur-sm border border-sage-200 rounded-2xl px-4 py-2 text-xs font-bold text-slate-600 shadow-sm">
+      <div class="flex items-center gap-2">
+        <span id="sync-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+        <span id="sync-text">Modo invitado · Tu progreso se guarda localmente en este navegador.</span>
+      </div>
+      <span id="sync-score-badge" class="px-2.5 py-0.5 rounded-full bg-skysoft-100 text-skysoft-600">Puntaje: 0 pts</span>
+    </div>
+  </div>
+
+  <!-- Contenido Principal -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-7">
+
+    <!-- ==================== VISTA 1: MAPA ESTILO CANDY CRUSH ==================== -->
+    <section id="view-map" class="animate-fade-in">
+      <!-- Encabezado y resumen tranquilo -->
+      <div class="bg-cream/95 rounded-3xl border-2 border-sage-200 shadow-soft p-5 sm:p-7 mb-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="space-y-2 text-center md:text-left">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sage-100 text-sage-600 text-xs font-extrabold uppercase tracking-wider">
+            <span>🐾</span> Edición Progresiva · 1.º Ciclo al Internado
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-bold text-ink leading-tight">
+            Camino al <span class="text-sage-600">Michi maestro</span>
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-xl">
+            Completa <strong>20 preguntas aleatorias</strong> en cada etapa para desbloquear el siguiente rango de Michi. Cada respuesta correcta te muestra la <strong>función</strong> y su <strong>referencia universitaria</strong>.
+          </p>
+
+          <!-- Botón de acceso rápido a Google en pantalla de inicio si es invitado -->
+          <div id="hero-google-cta" class="pt-1 flex justify-center md:justify-start">
+            <button onclick="signInWithGoogle()" class="btn-pill inline-flex items-center gap-2 bg-white hover:bg-skysoft-50 border-2 border-skysoft-200 text-ink px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold">
+              <svg class="w-4 h-4" viewBox="0 0 24 24">
+                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/>
+                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+              </svg>
+              Iniciar sesión con Google para guardar en la nube
+            </button>
+          </div>
+
+          <!-- Filtro opcional de categoría -->
+          <div class="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-2">
+            <label for="topic-filter" class="text-xs font-extrabold text-slate-500 uppercase">Enfoque:</label>
+            <select id="topic-filter" onchange="window.selectedTopic = this.value" class="bg-white border-2 border-sage-200 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-bold text-ink focus:outline-none focus:border-sage-400">
+              <option value="all">🎲 Todas las áreas (Mixto)</option>
+              <option value="Huesos">🦴 Huesos (Osteología)</option>
+              <option value="Órganos">🫀 Órganos (Esplacnología)</option>
+              <option value="Músculos">💪 Músculos (Miología)</option>
+              <option value="Neuronas">🧠 Neuronas (Neurociencias)</option>
+              <option value="Dientes">🦷 Dientes (Odontología)</option>
+              <option value="Embriología">🧬 Embriología</option>
+              <option value="Piel">🩹 Piel (Tegumento)</option>
+              <option value="Células">🔬 Células (Biología Celular)</option>
+              <option value="Clínica">🩺 Fisiología y Clínica</option>
+            </select>
+            <button onclick="openInfiniteMode()" class="btn-pill px-4 py-1.5 rounded-xl bg-lavender-400 hover:bg-lavender-600 text-white text-xs sm:text-sm font-bold">
+              ∞ Modo Infinito
+            </button>
+          </div>
+        </div>
+
+        <!-- Avatar flotante del Dr. Michi -->
+        <div class="w-32 h-32 sm:w-40 sm:h-40 shrink-0 relative flex items-center justify-center">
+          <div class="absolute inset-2 bg-gradient-to-tr from-sage-100 via-skysoft-100 to-lavender-100 rounded-full blur-xl opacity-90"></div>
+          <div id="map-hero-michi" class="relative animate-float w-full h-full"></div>
+        </div>
+      </div>
+
+      <!-- Camino sinuoso de niveles -->
+      <div class="relative py-4">
+        <div id="map-nodes-container" class="flex flex-col items-center gap-7 sm:gap-9 relative z-10">
+          <!-- Los 7 nodos de Michi se renderizan con JS -->
+        </div>
+      </div>
+
+      <!-- Botón discreto de reinicio -->
+      <div class="mt-10 text-center">
+        <button onclick="openResetModal()" class="text-xs font-bold text-slate-400 hover:text-rose-500 underline underline-offset-4 transition">
+          Reiniciar progreso guardado
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA 2: QUIZ UNIVERSITARIO ==================== -->
+    <section id="view-quiz" class="hidden animate-fade-in max-w-3xl mx-auto">
+      <div class="bg-cream/95 rounded-[2rem] border-2 border-lavender-200 shadow-soft p-5 sm:p-8">
+        <!-- Cabecera del Quiz -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-lavender-100">
+          <div class="flex items-center gap-3">
+            <div id="quiz-level-badge" class="w-12 h-12 rounded-2xl bg-sage-100 border-2 border-sage-200 flex items-center justify-center text-2xl">
+              🐾
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 id="quiz-level-title" class="font-display text-lg sm:text-xl font-bold text-ink leading-tight">Michi novato</h3>
+                <span id="quiz-cycle-badge" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-skysoft-100 text-skysoft-600">1.º - 2.º ciclo</span>
+              </div>
+              <p id="quiz-counter-text" class="text-xs font-bold text-sage-600 mt-0.5">Pregunta 1 / 20</p>
+            </div>
+          </div>
+
+          <button onclick="showMapView()" class="btn-pill px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold">
+            ← Volver al mapa
+          </button>
+        </div>
+
+        <!-- Barra de progreso de la etapa -->
+        <div class="mb-6">
+          <div class="flex items-center justify-between text-[11px] font-bold text-slate-500 mb-1.5">
+            <span id="quiz-category-tag" class="px-2.5 py-0.5 rounded-full bg-lavender-100 text-lavender-600">Osteología</span>
+            <span id="quiz-progress-pct">0% completado</span>
+          </div>
+          <div class="w-full bg-sage-100 rounded-full h-3 overflow-hidden border border-sage-200">
+            <div id="quiz-progress-bar" class="bg-gradient-to-r from-sage-400 to-skysoft-400 h-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Pregunta -->
+        <div class="space-y-4">
+          <p id="quiz-question-text" class="text-lg sm:text-xl font-bold text-ink leading-snug">
+            Cargando pregunta...
+          </p>
+
+          <!-- Alternativas -->
+          <div id="quiz-options-container" class="grid grid-cols-1 gap-3 pt-1">
+            <!-- Botones generados con JS -->
+          </div>
+        </div>
+
+        <!-- Cuadro de Retroalimentación Estricto -->
+        <div id="quiz-feedback-box" class="hidden mt-6 rounded-2xl p-4 sm:p-5 border-2 animate-fade-in">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span id="quiz-feedback-title" class="font-display text-lg font-bold"></span>
+            <span id="quiz-feedback-emoji" class="text-xl"></span>
+          </div>
+          <p id="quiz-feedback-body" class="text-sm leading-relaxed"></p>
+          <p id="quiz-feedback-ref" class="text-xs font-bold mt-2 opacity-85"></p>
+          <div id="quiz-next-wrap" class="hidden mt-4">
+            <button onclick="nextQuestion()" class="btn-pill px-6 py-2.5 rounded-xl bg-sage-400 hover:bg-sage-600 text-white font-bold text-sm shadow-glow">
+              Siguiente pregunta →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL DE CELEBRACIÓN AL SUBIR DE RANGO ==================== -->
+  <div id="modal-levelup" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-cream rounded-[2rem] border-4 border-sage-200 shadow-2xl max-w-md w-full p-7 text-center animate-fade-in">
+      <div class="w-32 h-32 mx-auto mb-3 animate-celebrate" id="levelup-michi"></div>
+      <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-700 text-xs font-extrabold uppercase tracking-wider mb-2">
+        ★ ¡Etapa completada (20/20)! ★
+      </span>
+      <h3 class="font-display text-2xl sm:text-3xl font-bold text-ink mb-2" id="levelup-title">¡Subiste de rango!</h3>
+      <p class="text-sm text-slate-600 mb-5" id="levelup-desc">Has desbloqueado el siguiente nivel en tu formación médica junto al Dr. Michi.</p>
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <button onclick="closeLevelUpAndReturn()" class="btn-pill flex-1 py-3 rounded-2xl bg-sage-400 hover:bg-sage-600 text-white font-bold text-sm">
+          Ver mapa de niveles
+        </button>
+        <button id="btn-levelup-continue" onclick="continueToNextLevel()" class="btn-pill flex-1 py-3 rounded-2xl bg-lavender-400 hover:bg-lavender-600 text-white font-bold text-sm">
+          Ir al siguiente rango →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL DE CONFIRMACIÓN DE REINICIO ==================== -->
+  <div id="modal-reset" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-cream rounded-3xl border-2 border-rose-200 shadow-2xl max-w-sm w-full p-6 text-center animate-fade-in">
+      <div class="text-4xl mb-2">🐾</div>
+      <h3 class="font-display text-xl font-bold text-ink mb-2">¿Reiniciar tu progreso?</h3>
+      <p class="text-sm text-slate-600 mb-5">Se volverá a Michi novato (0/20) y se limpiará el puntaje actual tanto local como en la nube si tienes sesión iniciada.</p>
+      <div class="flex gap-2.5">
+        <button onclick="closeResetModal()" class="btn-pill flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">
+          Cancelar
+        </button>
+        <button onclick="executeResetProgress()" class="btn-pill flex-1 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm">
+          Sí, reiniciar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== NOTIFICACIÓN TOAST (Sin alert()) ==================== -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <footer class="mt-auto py-4 text-center text-xs text-slate-500">
+    <p>Dr. Michi: Academia Médica · Progreso respaldado localmente y sincronizado en la nube con Google.</p>
+  </footer>
+
+  <!-- ==================== MÓDULO FIREBASE + LÓGICA DEL JUEGO ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithCustomToken,
+      signInAnonymously,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* =====================================================================
+       1. CONFIGURACIÓN DE FIREBASE (Compatible con entorno y respaldo)
+       ===================================================================== */
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'dr-michi-academia';
+    let firebaseConfig = null;
+    try {
+      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        firebaseConfig = JSON.parse(__firebase_config);
+      }
+    } catch (e) {
+      firebaseConfig = null;
+    }
+
+    let app = null;
+    let auth = null;
+    let db = null;
+    let currentUser = null;
+    let unsubscribeSnapshot = null;
+
+    if (firebaseConfig) {
+      app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getFirestore(app);
+    }
+
+    /* =====================================================================
+       2. SISTEMA DE TOASTS (Reemplazo de alert())
+       ===================================================================== */
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const styles = {
+        success: 'bg-sage-600 text-white border-sage-400',
+        error: 'bg-rose-500 text-white border-rose-300',
+        info: 'bg-ink text-white border-slate-500'
+      };
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-2xl border shadow-lg text-xs sm:text-sm font-bold animate-fade-in ${styles[type] || styles.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => el.remove(), 320);
+      }, 3200);
+    }
+
+    /* =====================================================================
+       3. AUDIO RELAJANTE OPCIONAL (Web Audio API)
+       ===================================================================== */
+    let audioCtx = null;
+    let isAudioOn = false;
+    let bgmTimer = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playTone(freq, duration = 0.25, type = 'sine', volume = 0.08) {
+      if (!isAudioOn || !audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(volume, audioCtx.currentTime + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration + 0.05);
+    }
+
+    function playSuccessChime() {
+      if (!isAudioOn) return;
+      initAudio();
+      playTone(523.25, 0.2, 'triangle', 0.09);
+      setTimeout(() => playTone(659.25, 0.22, 'triangle', 0.09), 100);
+      setTimeout(() => playTone(783.99, 0.35, 'triangle', 0.1), 200);
+    }
+
+    function playErrorTone() {
+      if (!isAudioOn) return;
+      initAudio();
+      playTone(250, 0.18, 'sine', 0.07);
+      setTimeout(() => playTone(210, 0.26, 'sine', 0.07), 130);
+    }
+
+    function playLevelUpFanfare() {
+      if (!isAudioOn) return;
+      initAudio();
+      [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => {
+        setTimeout(() => playTone(n, 0.35, 'triangle', 0.1), i * 130);
+      });
+    }
+
+    function startAmbientLoop() {
+      const notes = [261.63, 329.63, 392.00, 493.88, 220.00, 261.63, 329.63, 392.00, 174.61, 220.00, 261.63, 329.63, 196.00, 246.94, 293.66, 392.00];
+      let idx = 0;
+      if (bgmTimer) clearInterval(bgmTimer);
+      bgmTimer = setInterval(() => {
+        if (!isAudioOn) return;
+        playTone(notes[idx % notes.length], 1.1, 'sine', 0.022);
+        idx++;
+      }, 950);
+    }
+
+    window.toggleAudio = function () {
+      initAudio();
+      isAudioOn = !isAudioOn;
+      document.getElementById('audio-icon').textContent = isAudioOn ? '🔊' : '🔇';
+      document.getElementById('audio-label').textContent = isAudioOn ? 'Sonido On' : 'Sonido';
+      if (isAudioOn) {
+        playSuccessChime();
+        startAmbientLoop();
+      } else if (bgmTimer) {
+        clearInterval(bgmTimer);
+      }
+    };
+
+    /* =====================================================================
+       4. ILUSTRACIÓN SVG DEL DR. MICHI
+       ===================================================================== */
+    function getDrMichiSVG(isHappy = false) {
+      return `
+        <svg viewBox="0 0 220 220" class="w-full h-full drop-shadow-md">
+          <path class="animate-tail" d="M46 156 Q20 148 22 122 Q24 108 34 114" fill="none" stroke="#D9A87E" stroke-width="11" stroke-linecap="round"/>
+          <path d="M68 128 C60 158 58 190 66 202 L154 202 C162 190 160 158 152 128 Z" fill="#FFFFFF" stroke="#74BFA2" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M98 126 L110 170 L122 126 Z" fill="#BAE6FD"/>
+          <rect x="122" y="158" width="22" height="20" rx="4" fill="#F2F9F6" stroke="#C2E4D6" stroke-width="2"/>
+          <rect x="132" y="148" width="5" height="12" rx="2" fill="#A78BFA"/>
+          <path d="M84 126 C84 156 136 156 136 126" fill="none" stroke="#334155" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="110" cy="158" r="7" fill="#94A3B8" stroke="#334155" stroke-width="2.5"/>
+          <path d="M68 72 L60 30 L96 52 Z" fill="#F5CFA8" stroke="#8C6D53" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M72 64 L68 42 L88 54 Z" fill="#FFD0D0"/>
+          <path d="M152 72 L160 30 L124 52 Z" fill="#F5CFA8" stroke="#8C6D53" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M148 64 L152 42 L132 54 Z" fill="#FFD0D0"/>
+          <ellipse cx="110" cy="94" rx="52" ry="44" fill="#FFF2E2" stroke="#8C6D53" stroke-width="3.5"/>
+          <path d="M100 52 Q110 64 120 52" fill="#E6B88A" opacity="0.7"/>
+          <rect x="82" y="34" width="56" height="22" rx="6" fill="#FFFFFF" stroke="#74BFA2" stroke-width="3"/>
+          <path d="M110 38 v14 M103 45 h14" stroke="#428F73" stroke-width="4" stroke-linecap="round"/>
+          ${isHappy
+            ? `<path d="M80 94 Q89 83 98 94" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+               <path d="M122 94 Q131 83 140 94" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>`
+            : `<circle cx="88" cy="92" r="6.5" fill="#334155"/>
+               <circle cx="90" cy="90" r="2.2" fill="#FFFFFF"/>
+               <circle cx="132" cy="92" r="6.5" fill="#334155"/>
+               <circle cx="134" cy="90" r="2.2" fill="#FFFFFF"/>`
+          }
+          <ellipse cx="75" cy="103" rx="9" ry="5" fill="#FFB8B8" opacity="0.65"/>
+          <ellipse cx="145" cy="103" rx="9" ry="5" fill="#FFB8B8" opacity="0.65"/>
+          <path d="M105 101 L110 106 L115 101 Z" fill="#F29E9E"/>
+          <path d="M100 110 Q105 116 110 109 Q115 116 120 110" fill="none" stroke="#8C6D53" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M62 98 L44 94 M62 106 L44 108 M158 98 L176 94 M158 106 L176 108" stroke="#8C6D53" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+          <ellipse cx="82" cy="198" rx="14" ry="9" fill="#FFF2E2" stroke="#8C6D53" stroke-width="3"/>
+          <ellipse cx="138" cy="198" rx="14" ry="9" fill="#FFF2E2" stroke="#8C6D53" stroke-width="3"/>
+        </svg>
+      `;
+    }
+
+    /* =====================================================================
+       5. LOS 7 RANGOS EXACTOS DE MICHI (20 preguntas por etapa)
+       ===================================================================== */
+    const LEVELS = [
+      { id: 1, name: 'Michi novato', cycle: '1.º - 2.º ciclo', icon: '🌱', color: 'from-sage-200 to-skysoft-200 border-sage-400', offset: 'node-offset-center' },
+      { id: 2, name: 'Michi aprendiz', cycle: '3.º - 4.º ciclo', icon: '📖', color: 'from-skysoft-200 to-lavender-200 border-skysoft-400', offset: 'node-offset-left' },
+      { id: 3, name: 'Michi en su peak', cycle: '5.º - 6.º ciclo', icon: '⚡', color: 'from-lavender-200 to-peach-200 border-lavender-400', offset: 'node-offset-right' },
+      { id: 4, name: 'Super Michi', cycle: '7.º - 8.º ciclo', icon: '🦸', color: 'from-peach-200 to-rose-200 border-peach-400', offset: 'node-offset-left' },
+      { id: 5, name: 'Michi médico', cycle: '9.º - 10.º ciclo', icon: '🩺', color: 'from-sage-100 to-sage-300 border-sage-400', offset: 'node-offset-right' },
+      { id: 6, name: 'Michi legendario', cycle: '11.º - 12.º ciclo', icon: '🌟', color: 'from-amber-200 to-peach-200 border-amber-400', offset: 'node-offset-left' },
+      { id: 7, name: 'Michi maestro', cycle: 'Internado / ENAM', icon: '👑', color: 'from-lavender-200 to-amber-200 border-lavender-400', offset: 'node-offset-center' }
+    ];
+
+    const QUESTIONS_PER_LEVEL = 20;
+
+    /* =====================================================================
+       6. BANCO UNIVERSITARIO + GENERADOR COMBINATORIO
+       ===================================================================== */
+    const BASE_BANK = [
+      // Nivel 1: Michi novato
+      { level: 1, cat: 'Huesos', q: '¿Qué estructura anatómica del hueso esfenoides aloja a la glándula hipófisis?', options: ['Silla turca (fosa hipofisaria)', 'Lámina cribosa', 'Apófisis cristagalli', 'Conducto pterigoideo'], answer: 0, func: 'La silla turca es una depresión ósea del cuerpo del esfenoides que protege y aloja a la hipófisis, centro maestro de la regulación endocrina.', ref: "Gray's Anatomy, 42.ª ed., Cap. Cráneo y Huesos Faciales" },
+      { level: 1, cat: 'Huesos', q: '¿Cuál es el hueso más largo y resistente del cuerpo humano?', options: ['Fémur', 'Húmero', 'Tibia', 'Radio'], answer: 0, func: 'El fémur transmite el peso corporal desde la pelvis hasta la rodilla y sirve de palanca fundamental para la bipedestación y la marcha.', ref: 'Moore - Anatomía con Orientación Clínica, 8.ª ed.' },
+      { level: 1, cat: 'Huesos', q: '¿Qué hueso del tarso articula superiormente con la tibia y el peroné formando la mortaja tibioperonea?', options: ['Astrágalo (talus)', 'Calcáneo', 'Navicular', 'Cuboides'], answer: 0, func: 'El astrágalo recibe la carga axial de la pierna y la distribuye hacia el calcáneo y el arco plantar; carece de inserciones musculares directas.', ref: "Netter - Atlas de Anatomía Humana, 7.ª ed." },
+      { level: 1, cat: 'Células', q: '¿En qué organelo celular se sintetiza la mayor parte del ATP mediante fosforilación oxidativa?', options: ['Mitocondria', 'Aparato de Golgi', 'Lisosoma', 'Retículo endoplasmático liso'], answer: 0, func: 'La mitocondria alberga la cadena transportadora de electrones y la ATP sintasa en su membrana interna, generando energía química usable (ATP).', ref: 'Alberts - Biología Molecular de la Célula, 6.ª ed.' },
+      { level: 1, cat: 'Células', q: '¿Cuál es la función principal de los ribosomas en la célula eucariota?', options: ['Traducción del ARNm para sintetizar proteínas', 'Degradación de lípidos', 'Almacenamiento de calcio', 'Replicación del ADN nuclear'], answer: 0, func: 'Los ribosomas ensamblan aminoácidos siguiendo la secuencia codificada por el ARN mensajero (ARNm), produciendo proteínas estructurales y enzimáticas.', ref: 'Alberts - Biología Molecular de la Célula, 6.ª ed.' },
+      { level: 1, cat: 'Músculos', q: '¿Cuál es el músculo principal de la inspiración tranquila en reposo?', options: ['Diafragma', 'Intercostal interno', 'Esternocleidomastoideo', 'Recto abdominal'], answer: 0, func: 'Al contraerse y descender, el diafragma aumenta el volumen intratorácico, generando presión negativa que permite la entrada de aire a los pulmones.', ref: 'Moore - Anatomía con Orientación Clínica, 8.ª ed.' },
+      { level: 1, cat: 'Órganos', q: '¿En qué cuadrante abdominal se localiza predominantemente el hígado?', options: ['Hipocondrio derecho', 'Fosa ilíaca izquierda', 'Hipocondrio izquierdo', 'Hipogastrio'], answer: 0, func: 'El hígado ocupa el hipocondrio derecho y parte del epigastrio; cumple funciones metabólicas, de detoxificación y síntesis de bilis y albúmina.', ref: "Gray's Anatomy, 42.ª ed." },
+      { level: 1, cat: 'Piel', q: '¿Cuáles son las dos capas principales que componen la piel?', options: ['Epidermis y dermis', 'Epidermis y periostio', 'Dermis y serosa', 'Adventicia e hipodermis'], answer: 0, func: 'La epidermis (epitelio plano estratificado queratinizado) forma la barrera protectora externa y la dermis aporta soporte vascular, nervioso y elástico.', ref: 'Ross - Histología: Texto y Atlas, 8.ª ed.' },
+
+      // Nivel 2: Michi aprendiz
+      { level: 2, cat: 'Embriología', q: '¿Durante qué semana del desarrollo embrionario humano ocurre la gastrulación?', options: ['Tercera semana', 'Primera semana', 'Segunda semana', 'Quinta semana'], answer: 0, func: 'La gastrulación forma la línea primitiva y origina las tres capas germinativas definitivas: ectodermo, mesodermo y endodermo.', ref: 'Langman - Embriología Médica, 14.ª ed.' },
+      { level: 2, cat: 'Embriología', q: '¿De qué capa germinativa derivan el sistema nervioso central y la epidermis?', options: ['Ectodermo', 'Endodermo', 'Mesodermo paraxial', 'Mesodermo intermedio'], answer: 0, func: 'El neuroectodermo forma el tubo neural (encéfalo y médula espinal) y el ectodermo superficial origina la epidermis, uñas, pelo y esmalte dental.', ref: 'Langman - Embriología Médica, 14.ª ed.' },
+      { level: 2, cat: 'Huesos', q: '¿Qué tipo de osificación da origen principalmente a los huesos planos de la bóveda craneal?', options: ['Osificación intramembranosa', 'Osificación endocondral', 'Osificación pericondral', 'Osificación epifisaria'], answer: 0, func: 'La osificación intramembranosa forma tejido óseo directamente a partir del mesénquima vascularizado, sin molde previo de cartílago hialino.', ref: 'Ross - Histología: Texto y Atlas, 8.ª ed.' },
+      { level: 2, cat: 'Músculos', q: '¿Qué proteína reguladora se une al Ca²⁺ para iniciar la contracción en el músculo esquelético?', options: ['Troponina C', 'Tropomiosina', 'Titina', 'Distrofina'], answer: 0, func: 'Al unirse el calcio a la troponina C, la tropomiosina se desplaza y deja expuestos los sitios de unión de la actina para las cabezas de miosina.', ref: 'Guyton y Hall - Tratado de Fisiología Médica, 14.ª ed.' },
+      { level: 2, cat: 'Células', q: '¿En qué compartimento mitocondrial ocurre el ciclo de Krebs?', options: ['Matriz mitocondrial', 'Espacio intermembranoso', 'Membrana externa', 'Citosol'], answer: 0, func: 'La matriz mitocondrial contiene las enzimas del ciclo de Krebs, generando NADH y FADH₂ que alimentan la síntesis aeróbica de ATP.', ref: 'Alberts - Biología Molecular de la Célula, 6.ª ed.' },
+      { level: 2, cat: 'Piel', q: '¿Cuál es el estrato más profundo de la epidermis donde residen las células madre mitóticas?', options: ['Estrato basal (germinativo)', 'Estrato córneo', 'Estrato granuloso', 'Estrato lúcido'], answer: 0, func: 'El estrato basal renueva continuamente los queratinocitos y alberga melanocitos (melanina) y células de Merkel (mecanorrecepción).', ref: 'Ross - Histología: Texto y Atlas, 8.ª ed.' },
+      { level: 2, cat: 'Órganos', q: '¿Qué células gástricas secretan HCl y factor intrínseco de Castle?', options: ['Células parietales (oxínticas)', 'Células principales', 'Células G', 'Células mucosas del cuello'], answer: 0, func: 'Secretan ácido clorhídrico (activa pepsinógeno) y factor intrínseco, indispensable para absorber vitamina B12 en el íleon terminal.', ref: 'Guyton y Hall - Tratado de Fisiología Médica, 14.ª ed.' },
+
+      // Nivel 3: Michi en su peak
+      { level: 3, cat: 'Neuronas', q: '¿Qué células gliales producen la vaina de mielina en el Sistema Nervioso Central (SNC)?', options: ['Oligodendrocitos', 'Células de Schwann', 'Astrocitos', 'Microglía'], answer: 0, func: 'Un solo oligodendrocito mieliniza múltiples axones del SNC simultáneamente, permitiendo la conducción saltatoria rápida del impulso nervioso.', ref: 'Kandel - Principios de Neurociencia, 6.ª ed.' },
+      { level: 3, cat: 'Neuronas', q: '¿Qué ion ingresa masivamente durante la fase de despolarización rápida del potencial de acción neuronal?', options: ['Sodio (Na⁺)', 'Potasio (K⁺)', 'Cloro (Cl⁻)', 'Magnesio (Mg²⁺)'], answer: 0, func: 'La apertura de canales de Na⁺ dependientes de voltaje invierte el potencial de membrana de -70 mV a ~+35 mV, propagando el impulso.', ref: 'Guyton y Hall - Tratado de Fisiología Médica, 14.ª ed.' },
+      { level: 3, cat: 'Dientes', q: '¿Qué células especializadas sintetizan el esmalte dental durante la amelogénesis?', options: ['Ameloblastos', 'Odontoblastos', 'Cementoblastos', 'Osteoclastos'], answer: 0, func: 'Los ameloblastos producen el esmalte (≈96% hidroxiapatita), el tejido más duro del cuerpo humano, que protege la corona dentaria.', ref: 'Gómez de Ferraris - Histología Bucodental, 4.ª ed.' },
+      { level: 3, cat: 'Dientes', q: '¿Qué tejido mineralizado recubre la raíz dental y ancla las fibras del ligamento periodontal?', options: ['Cemento radicular', 'Esmalte', 'Dentina', 'Pulpa dental'], answer: 0, func: 'El cemento radicular fija las fibras de Sharpey del ligamento periodontal, absorbiendo las fuerzas masticatorias y uniendo el diente al hueso alveolar.', ref: 'Gómez de Ferraris - Histología Bucodental, 4.ª ed.' },
+      { level: 3, cat: 'Órganos', q: '¿Dónde actúa principalmente la ADH (vasopresina) para reabsorber agua libre en la nefrona?', options: ['Túbulo colector', 'Túbulo contorneado proximal', 'Cápsula de Bowman', 'Rama ascendente gruesa'], answer: 0, func: 'La ADH inserta acuaporinas-2 (AQP2) en la membrana apical del túbulo colector, permitiendo concentrar la orina y conservar agua.', ref: 'Guyton y Hall - Tratado de Fisiología Médica, 14.ª ed.' },
+      { level: 3, cat: 'Músculos', q: '¿Qué músculo inicia los primeros 15° de abducción del brazo antes de que domine el deltoides?', options: ['Supraespinoso', 'Infraespinoso', 'Subescapular', 'Redondo mayor'], answer: 0, func: 'El supraespinoso inicia la abducción del húmero y estabiliza la cabeza humeral en la cavidad glenoidea como parte del manguito rotador.', ref: "Netter - Atlas de Anatomía Humana, 7.ª ed." },
+
+      // Nivel 4: Super Michi
+      { level: 4, cat: 'Piel', q: '¿Qué células epidérmicas actúan como presentadoras de antígenos (inmunidad adaptativa cutánea)?', options: ['Células de Langerhans', 'Melanocitos', 'Células de Merkel', 'Fibroblastos'], answer: 0, func: 'Son células dendríticas derivadas de la médula ósea que capturan antígenos cutáneos y migran a ganglios linfáticos para activar linfocitos T.', ref: 'Abbas - Inmunología Celular y Molecular, 10.ª ed.' },
+      { level: 4, cat: 'Clínica', q: '¿Qué anticuerpo predomina en la respuesta inmune secundaria y atraviesa la barrera placentaria?', options: ['IgG', 'IgM', 'IgA', 'IgE'], answer: 0, func: 'La IgG confiere inmunidad pasiva al feto y opsoniza microorganismos facilitando la fagocitosis en infecciones recurrentes.', ref: 'Abbas - Inmunología Celular y Molecular, 10.ª ed.' },
+      { level: 4, cat: 'Clínica', q: '¿Qué signo semiológico sugiere irritación peritoneal al descomprimir bruscamente el abdomen?', options: ['Signo de Blumberg (rebote)', 'Signo de Murphy', 'Signo de Trousseau', 'Signo de Babinski'], answer: 0, func: 'El dolor intenso a la descompresión súbita indica inflamación del peritoneo parietal, clásico en cuadros como apendicitis aguda.', ref: 'Argente y Álvarez - Semiología Médica, 3.ª ed.' },
+      { level: 4, cat: 'Órganos', q: '¿Cuál es el principal mecanismo de la hipoxemia en el síndrome de dificultad respiratoria aguda (SDRA)?', options: ['Cortocircuito (shunt) intrapulmonar', 'Hipoventilación alveolar pura', 'Disminución de la FiO₂ ambiental', 'Alteración de la curva de hemoglobina'], answer: 0, func: 'El edema alveolar no cardiogénico impide la ventilación de alvéolos que siguen perfundidos, generando shunt que responde poco al oxígeno suplementario.', ref: 'Robbins y Cotran - Patología Estructural y Funcional, 10.ª ed.' },
+
+      // Nivel 5: Michi médico
+      { level: 5, cat: 'Clínica', q: 'En insuficiencia cardíaca con fracción de eyección reducida (ICFEr), ¿qué familia de fármacos reduce la mortalidad al bloquear el eje renina-angiotensina?', options: ['IECA / ARA-II o ARNI', 'Calcioantagonistas no dihidropiridínicos', 'AINEs selectivos COX-2', 'Glucocorticoides sistémicos'], answer: 0, func: 'Reducen la poscarga, la fibrosis miocárdica y el remodelado ventricular patológico, mejorando la supervivencia clínica.', ref: 'Harrison - Principios de Medicina Interna, 21.ª ed.' },
+      { level: 5, cat: 'Órganos', q: '¿Cuál es la causa más frecuente de hemorragia digestiva alta no variceal?', options: ['Úlcera péptica (gástrica o duodenal)', 'Síndrome de Mallory-Weiss', 'Esofagitis eosinofílica', 'Divertículo de Meckel'], answer: 0, func: 'La erosión de la mucosa y submucosa por ácido gástrico, H. pylori o AINEs puede alcanzar vasos submucosos causando hematemesis o melena.', ref: 'Harrison - Principios de Medicina Interna, 21.ª ed.' },
+      { level: 5, cat: 'Clínica', q: '¿Qué tríada clásica caracteriza al taponamiento cardíaco (tríada de Beck)?', options: ['Hipotensión, ingurgitación yugular y ruidos cardíacos velados', 'Fiebre, ictericia y dolor en HD', 'Hipertensión, bradicardia y respiración irregular', 'Disnea, hemoptisis y dolor pleurítico'], answer: 0, func: 'La acumulación de líquido en el pericardio restringe el llenado diastólico, eleva la presión venosa central y reduce el gasto cardíaco.', ref: 'Harrison - Principios de Medicina Interna, 21.ª ed.' },
+
+      // Nivel 6: Michi legendario
+      { level: 6, cat: 'Embriología', q: '¿Qué anomalía congénita se produce por falta de fusión de los procesos maxilar y nasomedial durante la embriogénesis?', options: ['Labio leporino (fisura labial)', 'Espina bífida oculta', 'Onfalocele', 'Atresia esofágica'], answer: 0, func: 'El cierre facial ocurre entre la 5.ª y 8.ª semana; la falla en la fusión de estas prominencias interrumpe la continuidad del labio superior.', ref: 'Langman - Embriología Médica, 14.ª ed.' },
+      { level: 6, cat: 'Neuronas', q: 'Un paciente presenta hemiplejía contralateral derecha con desviación de la mirada hacia la izquierda. ¿Dónde se ubica probablemente la lesión?', options: ['Corteza motora/frontal izquierda', 'Cápsula interna derecha', 'Médula espinal cervical derecha', 'Cerebelo derecho'], answer: 0, func: 'El área motora primaria (giro precentral) y el campo ocular frontal izquierdos controlan la movilidad y mirada hacia el lado contralateral.', ref: 'Adams y Victor - Principios de Neurología, 11.ª ed.' },
+      { level: 6, cat: 'Clínica', q: '¿Qué marcador sérico es el más específico para el diagnóstico de daño miocárdico agudo?', options: ['Troponina cardíaca de alta sensibilidad (hs-cTn)', 'CK total', 'LDH-1', 'Mioglobina'], answer: 0, func: 'Las troponinas I y T cardíacas se liberan exclusivamente tras la lesión de los cardiomiocitos, permitiendo diagnosticar el infarto con alta precisión.', ref: 'Harrison - Principios de Medicina Interna, 21.ª ed.' },
+
+      // Nivel 7: Michi maestro
+      { level: 7, cat: 'Clínica', q: 'En un paciente con cetoacidosis diabética (CAD), ¿cuál es el pilar inicial más urgente en la reanimación?', options: ['Rehidratación endovenosa con solución salina 0.9%', 'Bicarbonato de sodio en bolo', 'Insulina NPH subcutánea', 'Diuréticos de asa'], answer: 0, func: 'Restaurar la volemia mejora la perfusión tisular, reduce hormonas contrarreguladoras y disminuye la glucemia antes y durante la infusión de insulina regular.', ref: 'Harrison - Principios de Medicina Interna, 21.ª ed.; Guías ADA' },
+      { level: 7, cat: 'Clínica', q: 'Según los criterios de sepsis-3, ¿un incremento agudo de ≥2 puntos en qué escala identifica disfunción orgánica con riesgo de mortalidad?', options: ['Escala SOFA', 'Escala de Glasgow', 'Escala de Braden', 'Escala de Apgar'], answer: 0, func: 'La escala SOFA evalúa seis sistemas (respiratorio, coagulación, hepático, cardiovascular, SNC y renal) para cuantificar la falla multiorgánica en sepsis.', ref: 'Sepsis-3 Consensus Definitions; Harrison, 21.ª ed.' },
+      { level: 7, cat: 'Embriología', q: 'Un neonato presenta taquipnea, abdomen excavado y ruidos hidroaéreos en el hemitórax izquierdo. ¿Qué defecto embriológico sospecha?', options: ['Hernia diafragmática congénita (Bochdalek)', 'Estenosis hipertrófica del píloro', 'Atresia duodenal', 'Enfermedad de Hirschsprung'], answer: 0, func: 'La falla en el cierre de la membrana pleuroperitoneal posterolateral izquierda permite el paso de vísceras abdominales al tórax causando hipoplasia pulmonar.', ref: 'Langman - Embriología Médica, 14.ª ed.' }
+    ];
+
+    const DYNAMIC_FACTS = [
+      { cat: 'Huesos', struct: 'el fémur', func: 'soportar el peso corporal y actuar como palanca principal en la marcha y el salto', wrong: ['secretar bilis hepática', 'conducir potenciales de acción sinápticos', 'producir insulina pancreática'], ref: "Moore - Anatomía con Orientación Clínica, 8.ª ed." },
+      { cat: 'Huesos', struct: 'la silla turca del esfenoides', func: 'proteger y alojar a la glándula hipófisis', wrong: ['filtrar el plasma glomerular', 'sintetizar queratina epidérmica', 'bombear sangre hacia la aorta'], ref: "Gray's Anatomy, 42.ª ed." },
+      { cat: 'Órganos', struct: 'el lobulillo hepático', func: 'metabolizar nutrientes, sintetizar albúmina y detoxificar xenobióticos', wrong: ['formar el esmalte dental', 'mielinizar axones del SNC', 'iniciar la abducción del brazo'], ref: 'Ross - Histología, 8.ª ed.' },
+      { cat: 'Órganos', struct: 'el túbulo colector renal', func: 'reabsorber agua libre regulada por la hormona antidiurética (ADH)', wrong: ['producir ácido clorhídrico gástrico', 'sintetizar troponina C', 'transmitir el sonido en el oído medio'], ref: 'Guyton y Hall, 14.ª ed.' },
+      { cat: 'Músculos', struct: 'el músculo supraespinoso', func: 'iniciar los primeros 15° de abducción del brazo y estabilizar la articulación glenohumeral', wrong: ['secretar melatonina', 'fagocitar antígenos cutáneos', 'reabsorber calcio en el duodeno'], ref: "Netter - Atlas de Anatomía Humana, 7.ª ed." },
+      { cat: 'Neuronas', struct: 'el oligodendrocito', func: 'mielinizar múltiples axones del SNC para permitir la conducción saltatoria rápida', wrong: ['reabsorber agua en el asa de Henle', 'sintetizar cemento radicular', 'iniciar la contracción del sarcómero'], ref: 'Kandel - Principios de Neurociencia, 6.ª ed.' },
+      { cat: 'Dientes', struct: 'el ameloblasto', func: 'sintetizar el esmalte dental, el tejido más mineralizado del cuerpo humano', wrong: ['producir anticuerpos IgG', 'almacenar glucógeno hepático', 'regular el tono bronquial'], ref: 'Gómez de Ferraris - Histología Bucodental' },
+      { cat: 'Embriología', struct: 'la gastrulación en la tercera semana', func: 'establecer las tres capas germinativas definitivas (ectodermo, mesodermo y endodermo)', wrong: ['cerrar las suturas craneales del adulto', 'secretar surfactante alveolar maduro', 'activar los canales de Na⁺ en el músculo'], ref: 'Langman - Embriología Médica, 14.ª ed.' },
+      { cat: 'Piel', struct: 'la célula de Langerhans', func: 'capturar antígenos en la epidermis y presentarlos a los linfocitos T', wrong: ['bombear sodio fuera del hepatocito', 'formar la cápsula de Bowman', 'producir mielina periférica'], ref: 'Abbas - Inmunología Celular y Molecular' },
+      { cat: 'Células', struct: 'la matriz mitocondrial', func: 'albergar el ciclo de Krebs para generar NADH y FADH₂', wrong: ['empaquetar proteínas hacia lisosomas', 'sintetizar esmalte dentario', 'formar el huso mitótico'], ref: 'Alberts - Biología Molecular de la Célula, 6.ª ed.' }
+    ];
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function randomizeQuestionOptions(q) {
+      const correctText = q.options[q.answer];
+      const shuffledOpts = shuffle(q.options);
+      const newAnswer = shuffledOpts.indexOf(correctText);
+      return { ...q, options: shuffledOpts, answer: newAnswer };
+    }
+
+    function buildQuestionPoolForLevel(levelId, topicFilter, isInfinite = false) {
+      let candidates = BASE_BANK.filter(q => {
+        const levelMatch = isInfinite ? q.level <= state.maxUnlocked : (q.level === levelId || q.level === levelId - 1 || q.level === levelId + 1);
+        const topicMatch = topicFilter === 'all' || q.cat === topicFilter;
+        return levelMatch && topicMatch;
+      });
+
+      if (candidates.length === 0) {
+        candidates = BASE_BANK.filter(q => topicFilter === 'all' || q.cat === topicFilter);
+      }
+
+      const result = shuffle(candidates).map(q => randomizeQuestionOptions(q));
+      const dynCandidates = DYNAMIC_FACTS.filter(d => topicFilter === 'all' || d.cat === topicFilter);
+      const dynPool = dynCandidates.length > 0 ? dynCandidates : DYNAMIC_FACTS;
+      let i = 0;
+
+      while (result.length < (isInfinite ? 30 : 25)) {
+        const fact = dynPool[i % dynPool.length];
+        const variantQ = i % 2 === 0
+          ? `¿Cuál es la función fisiológica o estructural principal de ${fact.struct}?`
+          : `En relación con ${fact.cat.toLowerCase()}, ¿para qué sirve principalmente ${fact.struct}?`;
+        result.push(randomizeQuestionOptions({
+          level: levelId,
+          cat: fact.cat,
+          q: variantQ,
+          options: [fact.func, ...fact.wrong],
+          answer: 0,
+          func: `La función principal de ${fact.struct} es ${fact.func}.`,
+          ref: fact.ref
+        }));
+        i++;
+      }
+
+      return shuffle(result);
+    }
+
+    /* =====================================================================
+       7. ESTADO GLOBAL, LOCALSTORAGE Y SINCRONIZACIÓN FIRESTORE
+       ===================================================================== */
+    const STORAGE_KEY = 'dr_michi_academia_cloud_v2';
+
+    const DEFAULT_STATE = () => ({
+      maxUnlocked: 1,
+      progress: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0 },
+      stars: 0,
+      streak: 0,
+      totalScore: 0,
+      answeredHistory: []
+    });
+
+    let state = DEFAULT_STATE();
+    window.selectedTopic = 'all';
+
+    let activeSession = {
+      levelId: 1,
+      isInfinite: false,
+      pool: [],
+      index: 0,
+      answeredCorrect: false,
+      infiniteCount: 0
+    };
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...DEFAULT_STATE(), ...parsed, progress: { ...DEFAULT_STATE().progress, ...(parsed.progress || {}) } };
+        }
+      } catch (e) { /* Sin acceso a localStorage */ }
+    }
+
+    function saveLocalState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) { /* Sin acceso */ }
+    }
+
+    function mergeStates(local, cloud) {
+      const mergedProgress = {};
+      for (let i = 1; i <= LEVELS.length; i++) {
+        mergedProgress[i] = Math.max(local.progress?.[i] || 0, cloud.progress?.[i] || 0);
+      }
+      const historySet = new Set([...(local.answeredHistory || []), ...(cloud.answeredHistory || [])]);
+      return {
+        maxUnlocked: Math.max(local.maxUnlocked || 1, cloud.maxUnlocked || 1),
+        progress: mergedProgress,
+        stars: Math.max(local.stars || 0, cloud.stars || 0),
+        streak: Math.max(local.streak || 0, cloud.streak || 0),
+        totalScore: Math.max(local.totalScore || 0, cloud.totalScore || 0),
+        answeredHistory: Array.from(historySet).slice(-120)
+      };
+    }
+
+    function getUserProgressDocRef(uid) {
+      return doc(db, 'artifacts', appId, 'users', uid, 'progress', 'main');
+    }
+
+    async function saveState() {
+      saveLocalState();
+      if (db && currentUser && !currentUser.isAnonymous) {
+        try {
+          setSyncUI('syncing');
+          await setDoc(getUserProgressDocRef(currentUser.uid), {
+            ...state,
+            email: currentUser.email || '',
+            displayName: currentUser.displayName || '',
+            updatedAt: new Date().toISOString()
+          }, { merge: true });
+          setSyncUI('synced');
+        } catch (err) {
+          console.error('Error guardando en Firestore:', err);
+          setSyncUI('error');
+        }
+      }
+    }
+
+    function setSyncUI(status) {
+      const dot = document.getElementById('sync-dot');
+      const text = document.getElementById('sync-text');
+      if (status === 'synced') {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500';
+        text.textContent = 'Progreso sincronizado en la nube con tu cuenta de Google.';
+      } else if (status === 'syncing') {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-skysoft-400 animate-pulse';
+        text.textContent = 'Sincronizando progreso en la nube...';
+      } else if (status === 'error') {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-rose-400';
+        text.textContent = 'No se pudo conectar con la nube. Progreso respaldado localmente.';
+      } else {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400';
+        text.textContent = 'Modo invitado · Tu progreso se guarda localmente en este navegador.';
+      }
+    }
+
+    function updateAuthUI(user) {
+      const guestHeader = document.getElementById('auth-header-guest');
+      const userHeader = document.getElementById('auth-header-user');
+      const heroCta = document.getElementById('hero-google-cta');
+
+      if (user && !user.isAnonymous) {
+        guestHeader.classList.add('hidden');
+        userHeader.classList.remove('hidden');
+        heroCta.classList.add('hidden');
+        document.getElementById('user-avatar').src = user.photoURL || 'https://placehold.co/32x32/E1F2EB/428F73?text=M';
+        document.getElementById('user-name').textContent = user.displayName || 'Estudiante Médico';
+        document.getElementById('user-email').textContent = user.email || '';
+        setSyncUI('synced');
+      } else {
+        guestHeader.classList.remove('hidden');
+        userHeader.classList.add('hidden');
+        heroCta.classList.remove('hidden');
+        setSyncUI('guest');
+      }
+    }
+
+    function attachCloudListener(uid) {
+      if (unsubscribeSnapshot) {
+        unsubscribeSnapshot();
+        unsubscribeSnapshot = null;
+      }
+      if (!db || !uid) return;
+
+      unsubscribeSnapshot = onSnapshot(
+        getUserProgressDocRef(uid),
+        (snap) => {
+          if (snap.exists()) {
+            const cloudData = snap.data();
+            state = mergeStates(state, cloudData);
+            saveLocalState();
+            updateHeaderStats();
+            renderMap();
+          }
+        },
+        (error) => {
+          console.error('Error en snapshot Firestore:', error);
+        }
+      );
+    }
+
+    window.signInWithGoogle = async function () {
+      if (!auth) {
+        showToast('La configuración de Google Cloud no está activa en esta vista previa.', 'info');
+        return;
+      }
+      try {
+        const provider = new GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: 'select_account' });
+        const result = await signInWithPopup(auth, provider);
+        currentUser = result.user;
+
+        // Fusionar progreso local con el de la nube
+        const ref = getUserProgressDocRef(currentUser.uid);
+        const snap = await getDoc(ref);
+        if (snap.exists()) {
+          state = mergeStates(state, snap.data());
+        }
+        await saveState();
+        attachCloudListener(currentUser.uid);
+        updateAuthUI(currentUser);
+        updateHeaderStats();
+        renderMap();
+        showToast(`¡Bienvenido, ${currentUser.displayName || 'Dr. Michi'}! Progreso sincronizado.`, 'success');
+      } catch (err) {
+        console.error('Error iniciando sesión con Google:', err);
+        showToast('No se pudo completar el inicio de sesión con Google.', 'error');
+      }
+    };
+
+    window.signOutGoogle = async function () {
+      if (!auth) return;
+      try {
+        if (unsubscribeSnapshot) {
+          unsubscribeSnapshot();
+          unsubscribeSnapshot = null;
+        }
+        await signOut(auth);
+        currentUser = null;
+        updateAuthUI(null);
+        showToast('Sesión cerrada. Sigues jugando como invitado.', 'info');
+      } catch (err) {
+        console.error('Error cerrando sesión:', err);
+      }
+    };
+
+    /* =====================================================================
+       8. RENDERIZADO DEL MAPA ESTILO CANDY CRUSH
+       ===================================================================== */
+    function updateHeaderStats() {
+      const currentLevelObj = LEVELS.find(l => l.id === state.maxUnlocked) || LEVELS[0];
+      document.getElementById('header-rank-label').textContent = `Rango: ${currentLevelObj.name}`;
+      document.getElementById('stat-stars').textContent = state.stars;
+      document.getElementById('stat-streak').textContent = state.streak;
+      const totalDone = Object.values(state.progress).reduce((a, b) => a + Math.min(b, QUESTIONS_PER_LEVEL), 0);
+      document.getElementById('stat-total-progress').textContent = `${totalDone}/${LEVELS.length * QUESTIONS_PER_LEVEL}`;
+      document.getElementById('sync-score-badge').textContent = `Puntaje: ${state.totalScore} pts`;
+    }
+
+    function renderMap() {
+      const container = document.getElementById('map-nodes-container');
+      container.innerHTML = LEVELS.map((lvl, idx) => {
+        const unlocked = lvl.id <= state.maxUnlocked;
+        const done = Math.min(state.progress[lvl.id] || 0, QUESTIONS_PER_LEVEL);
+        const completed = done >= QUESTIONS_PER_LEVEL;
+        const isCurrent = lvl.id === state.maxUnlocked && !completed;
+        const pct = Math.round((done / QUESTIONS_PER_LEVEL) * 100);
+
+        return `
+          <div class="relative flex flex-col items-center w-full max-w-md ${lvl.offset}">
+            ${idx > 0 ? `<div class="w-2 h-8 -mt-7 mb-1 rounded-full ${unlocked ? 'bg-sage-300/80' : 'bg-slate-200 border border-dashed border-slate-300'}"></div>` : ''}
+
+            <div class="relative flex items-center gap-4">
+              ${isCurrent ? `<div class="w-24 h-24 rounded-full bg-sage-400/30 absolute -inset-1 animate-pulse-ring pointer-events-none"></div>` : ''}
+
+              <button
+                onclick="${unlocked ? `startLevel(${lvl.id})` : ''}"
+                ${!unlocked ? 'disabled' : ''}
+                class="relative w-20 h-20 sm:w-22 sm:h-22 rounded-full border-4 shadow-node flex flex-col items-center justify-center transition transform ${
+                  unlocked
+                    ? `bg-gradient-to-br ${lvl.color} hover:scale-105 cursor-pointer`
+                    : 'bg-slate-100 border-slate-300 opacity-70 cursor-not-allowed'
+                }"
+              >
+                <span class="text-3xl">${unlocked ? lvl.icon : '🔒'}</span>
+                <span class="text-[10px] font-extrabold text-ink/80 -mt-0.5">${lvl.id}</span>
+              </button>
+
+              <!-- Tarjeta lateral con información del rango -->
+              <div class="bg-cream/95 border-2 ${unlocked ? 'border-sage-200' : 'border-slate-200'} rounded-2xl p-3 sm:p-3.5 shadow-sm w-52 sm:w-64">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-display font-bold text-ink text-sm sm:text-base leading-tight">${lvl.name}</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${completed ? 'bg-amber-100 text-amber-700' : 'bg-skysoft-100 text-skysoft-600'}">
+                    ${completed ? '★ Listo' : `${done}/${QUESTIONS_PER_LEVEL}`}
+                  </span>
+                </div>
+                <div class="text-[11px] font-bold text-sage-600 mt-0.5">${lvl.cycle}</div>
+                <div class="w-full bg-slate-100 rounded-full h-2 mt-2 overflow-hidden">
+                  <div class="bg-gradient-to-r from-sage-400 to-skysoft-400 h-full transition-all duration-500" style="width: ${pct}%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.showMapView = function () {
+      document.getElementById('view-quiz').classList.add('hidden');
+      document.getElementById('view-map').classList.remove('hidden');
+      updateHeaderStats();
+      renderMap();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    /* =====================================================================
+       9. LÓGICA DEL QUIZ (20 PREGUNTAS / MODO INFINITO)
+       ===================================================================== */
+    window.startLevel = function (levelId) {
+      initAudio();
+      activeSession = {
+        levelId,
+        isInfinite: false,
+        pool: buildQuestionPoolForLevel(levelId, window.selectedTopic, false),
+        index: 0,
+        answeredCorrect: false,
+        infiniteCount: 0
+      };
+      openQuizView();
+    };
+
+    window.openInfiniteMode = function () {
+      initAudio();
+      activeSession = {
+        levelId: state.maxUnlocked,
+        isInfinite: true,
+        pool: buildQuestionPoolForLevel(state.maxUnlocked, window.selectedTopic, true),
+        index: 0,
+        answeredCorrect: false,
+        infiniteCount: 0
+      };
+      openQuizView();
+    };
+
+    function openQuizView() {
+      document.getElementById('view-map').classList.add('hidden');
+      document.getElementById('view-quiz').classList.remove('hidden');
+      const lvl = LEVELS.find(l => l.id === activeSession.levelId) || LEVELS[0];
+      document.getElementById('quiz-level-badge').textContent = activeSession.isInfinite ? '∞' : lvl.icon;
+      document.getElementById('quiz-level-title').textContent = activeSession.isInfinite ? 'Modo Infinito Aleatorio' : lvl.name;
+      document.getElementById('quiz-cycle-badge').textContent = activeSession.isInfinite ? `Hasta ${lvl.name}` : lvl.cycle;
+      renderCurrentQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderCurrentQuestion() {
+      if (activeSession.index >= activeSession.pool.length) {
+        activeSession.pool = buildQuestionPoolForLevel(activeSession.levelId, window.selectedTopic, activeSession.isInfinite);
+        activeSession.index = 0;
+      }
+
+      const q = activeSession.pool[activeSession.index];
+      activeSession.answeredCorrect = false;
+
+      const done = Math.min(state.progress[activeSession.levelId] || 0, QUESTIONS_PER_LEVEL);
+      const pct = Math.round((done / QUESTIONS_PER_LEVEL) * 100);
+
+      document.getElementById('quiz-counter-text').textContent = activeSession.isInfinite
+        ? `Pregunta aleatoria #${activeSession.infiniteCount + 1} · Modo Infinito`
+        : `Pregunta ${Math.min(done + 1, QUESTIONS_PER_LEVEL)} / ${QUESTIONS_PER_LEVEL}`;
+      document.getElementById('quiz-category-tag').textContent = q.cat;
+      document.getElementById('quiz-progress-pct').textContent = activeSession.isInfinite ? 'Práctica sin límite' : `${pct}% completado`;
+      document.getElementById('quiz-progress-bar').style.width = activeSession.isInfinite ? '100%' : `${pct}%`;
+
+      document.getElementById('quiz-question-text').textContent = q.q;
+      document.getElementById('quiz-feedback-box').classList.add('hidden');
+      document.getElementById('quiz-next-wrap').classList.add('hidden');
+
+      document.getElementById('quiz-options-container').innerHTML = q.options.map((opt, idx) => `
+        <button onclick="checkAnswer(${idx}, this)" class="btn-pill text-left p-4 rounded-2xl bg-white hover:bg-lavender-50 border-2 border-slate-200 hover:border-lavender-300 text-sm sm:text-base font-bold text-ink flex items-center gap-3">
+          <span class="w-8 h-8 rounded-xl bg-lavender-100 text-lavender-600 flex items-center justify-center text-sm shrink-0">${String.fromCharCode(65 + idx)}</span>
+          <span>${opt}</span>
+        </button>
+      `).join('');
+    }
+
+    window.checkAnswer = function (selectedIdx, btnEl) {
+      initAudio();
+      if (activeSession.answeredCorrect) return;
+
+      const q = activeSession.pool[activeSession.index];
+      const fbBox = document.getElementById('quiz-feedback-box');
+      const fbTitle = document.getElementById('quiz-feedback-title');
+      const fbEmoji = document.getElementById('quiz-feedback-emoji');
+      const fbBody = document.getElementById('quiz-feedback-body');
+      const fbRef = document.getElementById('quiz-feedback-ref');
+
+      fbBox.classList.remove('hidden');
+
+      if (selectedIdx === q.answer) {
+        activeSession.answeredCorrect = true;
+        playSuccessChime();
+        state.stars += 1;
+        state.streak += 1;
+        state.totalScore += 10 + Math.min(state.streak, 10);
+
+        const qKey = q.q.slice(0, 60);
+        if (!state.answeredHistory.includes(qKey)) {
+          state.answeredHistory.push(qKey);
+          if (state.answeredHistory.length > 120) state.answeredHistory.shift();
+        }
+
+        btnEl.className = 'btn-pill text-left p-4 rounded-2xl bg-sage-100 border-2 border-sage-400 text-sm sm:text-base font-bold text-sage-700 flex items-center gap-3';
+        fbBox.className = 'mt-6 rounded-2xl p-4 sm:p-5 border-2 bg-sage-50 border-sage-300 text-sage-800 animate-fade-in';
+        fbTitle.textContent = 'Correcto';
+        fbEmoji.textContent = '✨';
+        fbBody.innerHTML = `<strong>Función / Explicación:</strong> ${q.func}`;
+        fbRef.textContent = `Referencia universitaria: ${q.ref}`;
+        document.getElementById('quiz-next-wrap').classList.remove('hidden');
+
+        if (!activeSession.isInfinite) {
+          const prev = state.progress[activeSession.levelId] || 0;
+          if (prev < QUESTIONS_PER_LEVEL) {
+            state.progress[activeSession.levelId] = prev + 1;
+          }
+          if (state.progress[activeSession.levelId] >= QUESTIONS_PER_LEVEL && state.maxUnlocked === activeSession.levelId && activeSession.levelId < LEVELS.length) {
+            state.maxUnlocked = activeSession.levelId + 1;
+          }
+        } else {
+          activeSession.infiniteCount += 1;
+        }
+
+        saveState();
+        updateHeaderStats();
+      } else {
+        playErrorTone();
+        state.streak = 0;
+        saveState();
+        updateHeaderStats();
+
+        btnEl.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-700', 'animate-shake');
+        setTimeout(() => btnEl.classList.remove('animate-shake'), 380);
+
+        fbBox.className = 'mt-6 rounded-2xl p-4 sm:p-5 border-2 bg-rose-50 border-rose-200 text-rose-700 animate-fade-in';
+        fbTitle.textContent = 'Inténtalo de nuevo';
+        fbEmoji.textContent = '🐾';
+        fbBody.textContent = 'Selecciona otra alternativa para continuar.';
+        fbRef.textContent = '';
+        document.getElementById('quiz-next-wrap').classList.add('hidden');
+      }
+    };
+
+    window.nextQuestion = function () {
+      if (!activeSession.isInfinite && (state.progress[activeSession.levelId] || 0) >= QUESTIONS_PER_LEVEL) {
+        const nextLvl = LEVELS.find(l => l.id === activeSession.levelId + 1);
+        document.getElementById('levelup-michi').innerHTML = getDrMichiSVG(true);
+        document.getElementById('levelup-title').textContent = nextLvl ? `¡Ahora eres ${nextLvl.name}!` : '¡Eres un Michi maestro!';
+        document.getElementById('levelup-desc').textContent = nextLvl
+          ? `Completaste las 20 preguntas de esta etapa y desbloqueaste ${nextLvl.name} (${nextLvl.cycle}).`
+          : '¡Felicidades! Completaste los 7 rangos de la Academia Médica del Dr. Michi.';
+        document.getElementById('btn-levelup-continue').classList.toggle('hidden', !nextLvl);
+        document.getElementById('modal-levelup').classList.remove('hidden');
+        playLevelUpFanfare();
+        return;
+      }
+
+      activeSession.index += 1;
+      renderCurrentQuestion();
+    };
+
+    window.closeLevelUpAndReturn = function () {
+      document.getElementById('modal-levelup').classList.add('hidden');
+      window.showMapView();
+    };
+
+    window.continueToNextLevel = function () {
+      document.getElementById('modal-levelup').classList.add('hidden');
+      window.startLevel(Math.min(activeSession.levelId + 1, LEVELS.length));
+    };
+
+    /* =====================================================================
+       10. MODALES DE REINICIO
+       ===================================================================== */
+    window.openResetModal = function () {
+      document.getElementById('modal-reset').classList.remove('hidden');
+    };
+    window.closeResetModal = function () {
+      document.getElementById('modal-reset').classList.add('hidden');
+    };
+    window.executeResetProgress = async function () {
+      state = DEFAULT_STATE();
+      await saveState();
+      updateHeaderStats();
+      renderMap();
+      window.closeResetModal();
+      showToast('Progreso reiniciado a Michi novato (0/20).', 'info');
+    };
+
+    /* =====================================================================
+       11. INICIALIZACIÓN
+       ===================================================================== */
+    async function initApp() {
+      loadLocalState();
+      document.getElementById('map-hero-michi').innerHTML = getDrMichiSVG(true);
+      updateHeaderStats();
+      renderMap();
+
+      if (auth) {
+        try {
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else if (!auth.currentUser) {
+            await signInAnonymously(auth);
+          }
+        } catch (e) {
+          console.warn('Inicio silencioso omitido:', e);
+        }
+
+        onAuthStateChanged(auth, async (user) => {
+          currentUser = user;
+          updateAuthUI(user);
+          if (user && !user.isAnonymous) {
+            attachCloudListener(user.uid);
+          }
+        });
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
